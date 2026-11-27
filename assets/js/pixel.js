@@ -21,6 +21,40 @@
 		sync();
 	}
 
+	var services = document.getElementById('home-services-scroll');
+	var controls = document.querySelector('.home-services .services-controls');
+
+	if (services && controls) {
+		var card = services.querySelector('.service-card');
+		var buttons = controls.querySelectorAll('button');
+		var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+		function syncServices() {
+			var position = Math.abs(services.scrollLeft);
+			var end = services.scrollWidth - services.clientWidth;
+			buttons[0].disabled = position <= 1;
+			buttons[1].disabled = position >= end - 1;
+		}
+
+		buttons.forEach(function (button, index) {
+			button.addEventListener('click', function () {
+				var style = window.getComputedStyle(services);
+				var distance = card.getBoundingClientRect().width + parseFloat(style.columnGap);
+				var direction = style.direction === 'rtl' ? -1 : 1;
+				services.scrollBy({
+					left: distance * direction * (index === 0 ? -1 : 1),
+					behavior: reducedMotion.matches ? 'instant' : 'smooth'
+				});
+				syncServices();
+			});
+		});
+
+		services.addEventListener('scroll', syncServices, { passive: true });
+		window.addEventListener('resize', syncServices);
+		syncServices();
+		controls.hidden = false;
+	}
+
 	// Close the Services menu on outside click or Escape.
 	document.addEventListener('click', function (event) {
 		document.querySelectorAll('.nav-menu[open]').forEach(function (menu) {

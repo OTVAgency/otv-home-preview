@@ -26,7 +26,7 @@
   --otv-effect-blue: #6AABDC;
 }
 
-[data-theme="dark"], .otv-theme-dark {
+[data-theme="dark"], .otv-theme-dark, .home-process {
   --otv-surface: #111d24;
   --otv-surface-alt: #16262f;
   --otv-panel: #1c3039;
@@ -176,13 +176,69 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--otv-focus);outl
   scroll-snap-align: start;
 }
 .home-quote {
-  padding-block: 28px;
+  padding-block: clamp(36px, 5vw, 60px);
+  background: var(--otv-surface-alt);
+}
+.home-quote,
+.home-services,
+.home-process {
+  border-block: 1px solid color-mix(in srgb, var(--otv-border) 24%, transparent);
+}
+.home-services {
+  background: var(--otv-surface);
+}
+.home-process {
+  color: var(--otv-text);
+  background-color: var(--otv-surface);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--otv-surface) 75%, transparent),
+    color-mix(in srgb, var(--otv-surface) 92%, transparent)
+  ), var(--home-process-image);
+  background-size: cover;
+  background-position: center;
+}
+.home-services-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 16px;
+}
+.home-services-footer .addons {
+  margin: 0;
+}
+.services-controls:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.services-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--otv-border);
+  border-radius: var(--radius-pill);
+  background: var(--otv-surface-alt);
+  color: var(--otv-link);
+  font: 24px/1 var(--otv-font-body);
+  cursor: pointer;
+}
+.services-controls button:hover:not(:disabled) {
+  background: var(--otv-panel);
+}
+.services-controls button:disabled {
+  opacity: .45;
+  cursor: default;
 }
 .home-quote .testimonial {
   margin: 0;
   padding: 24px;
   max-width: 720px;
-  background: var(--otv-surface-alt);
+  background: var(--otv-panel);
   border-radius: var(--radius-md);
 }
 .home-quote .testimonial blockquote p {
